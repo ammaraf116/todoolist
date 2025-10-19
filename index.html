@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> task planning</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    
+        <style>
+            body {
+                background-color: rgba(148, 200, 235, 0.603);
+            }
+    
+            
+            .table-container {
+                max-width: 900px;
+                margin:  auto;
+                padding: 20px;
+                background-color: #269fa3;
+                border-radius: 10px;
+                box-shadow: 0px 4px 8px rgba(12, 12, 12, 0.1);
+            }
+            
+            
+    
+            table {
+                width: 100%;
+                border-collapse:collapse;
+                margin: 20px ;
+            }
+    
+            th, td {
+                padding: 20px;
+                text-align: left;
+                border-bottom: 1px solid #dddddd;
+            }
+    
+            th {
+                background-color: #185155;
+                color: white;
+            }
+            th:hover {
+                background-color:#4595a0;
+            }
+    
+            tr:hover {
+                background-color: #f1f1f1;
+            }
+
+        
+            button {
+                padding: 8px 12px;
+                background-color:  #185155;
+                color: white;
+                cursor: pointer;
+            }
+    
+            button:hover {
+                background-color: #4595a0;
+            }
+        </style>
+        
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    </head>
+    
+    <body>
+        <div class="table-container">
+            <h1 style="text-align: center;font-size: 40px;font-weight: 100;">TO DO LIST</h1>
+    
+            <input type="text" id="task" placeholder="What do you have planned?" name="task"/>
+            <button id="add" onclick="add();">Add Task</button>
+            
+            <div id="todolist">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Task</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableList"></tbody>
+                </table>
+            </div>
+        </div>
+    
+        <script>
+            $(document).ready(function () {
+                printable();
+            });
+    
+            function add() {
+                var task = document.getElementById("task").value;
+                if (task != "") {
+                    setData(task);
+                }
+            }
+    
+            function setData(data) {
+                var previousData = getData();
+                if (previousData != null) {
+                    previousData.push(data);
+                    localStorage.setItem("TodoList", JSON.stringify(previousData));
+                } else {
+                    var taskData = [];
+                    taskData.push(data);
+                    localStorage.setItem("TodoList", JSON.stringify(taskData));
+                }
+                printable();
+            }
+    
+            function getData() {
+                var data = JSON.parse(localStorage.getItem("TodoList"));
+                return data;
+            }
+    
+            function printable() {
+                $("#tableList").html("");
+                var task_data = getData();
+                for (var i = 0; i < task_data.length; i++) {
+                    $("#tableList").append(
+                        "<tr>" +
+                        "<td>" + (i + 1) + "</td>" +  
+                        "<td>" + task_data[i] + "</td>" +
+                        "<td>complete</td>" + 
+                        "<td><button onclick='editnewtask(" + i + ")'>Edit </button></td>" + 
+                        "<td><button onclick='deleteTask(" + i + ")'> Delete </button></td>" + 
+                        "</tr>"
+                    );
+                }
+            }
+            function editnewtask(index) {
+                var previousData = getData();
+                var editnewtask=prompt("Edit Your New Task",previousData[index]);
+                if (editnewtask !== null) {
+                    previousData[index] = editnewtask; 
+                    localStorage.setItem("TodoList", JSON.stringify(previousData));
+                    printable();
+            }
+        }
+            function deleteTask(index) {
+                var previousData = getData();
+                previousData.splice(index, 1);
+                localStorage.setItem("TodoList", JSON.stringify(previousData));
+                printable();
+            }
+        </script>
+   
+
+
+
+
+</body>
+</html>
